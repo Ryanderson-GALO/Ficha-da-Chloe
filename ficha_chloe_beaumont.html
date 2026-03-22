@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chloe Beaumont — Ficha de Personagem</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --panel: #111117;
+    --panel2: #16161e;
+    --border: #2a1f3d;
+    --border2: #3d2a5e;
+    --accent: #7c3aed;
+    --accent2: #a855f7;
+    --accent3: #c084fc;
+    --blood: #9b1c1c;
+    --blood2: #dc2626;
+    --gold: #d97706;
+    --gold2: #fbbf24;
+    --teal: #0f766e;
+    --teal2: #2dd4bf;
+    --text: #e2d9f3;
+    --text-muted: #9d8bb0;
+    --text-dim: #5c4d70;
+    --green: #16a34a;
+    --green2: #4ade80;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Runic background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(ellipse at 20% 20%, rgba(124,58,237,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(155,28,28,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .hero-img-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #0c0c10;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: contrast(1.05) saturate(0.9);
+  }
+
+  .hero-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 60%, rgba(10,10,12,0.7) 100%);
+  }
+
+  .hero-info {
+    background: linear-gradient(135deg, #0e0e16 0%, #111117 100%);
+    padding: 1.75rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 1px solid var(--border2);
+  }
+
+  .hero-title-block {}
+
+  .hero-name {
+    font-family: 'Cinzel', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(168,85,247,0.4);
+  }
+
+  .hero-alias {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--accent2);
+    letter-spacing: 0.3em;
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  .hero-divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    margin: 1rem 0;
+  }
+
+  .hero-lore {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  .hero-lore strong {
+    color: var(--accent3);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 1px;
+    text-transform: uppercase;
+  }
+
+  .tag-purple { background: rgba(124,58,237,0.2); border: 1px solid var(--accent); color: var(--accent3); }
+  .tag-blood { background: rgba(155,28,28,0.2); border: 1px solid var(--blood); color: #fca5a5; }
+  .tag-gold { background: rgba(217,119,6,0.15); border: 1px solid var(--gold); color: var(--gold2); }
+  .tag-teal { background: rgba(15,118,110,0.2); border: 1px solid var(--teal); color: var(--teal2); }
+  .tag-green { background: rgba(22,163,74,0.15); border: 1px solid var(--green); color: var(--green2); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-block {
+    background: var(--panel);
+    padding: 1rem 0.75rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .stat-block:last-child { border-right: none; }
+
+  .stat-block::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .stat-pv::after { background: var(--blood2); }
+  .stat-san::after { background: var(--accent2); }
+  .stat-pe::after { background: var(--gold); }
+  .stat-def::after { background: var(--teal2); }
+  .stat-nex::after { background: var(--green2); }
+
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .stat-pv .stat-num { color: var(--blood2); }
+  .stat-san .stat-num { color: var(--accent2); }
+  .stat-pe .stat-num { color: var(--gold2); }
+  .stat-def .stat-num { color: var(--teal2); }
+  .stat-nex .stat-num { color: var(--green2); }
+
+  .stat-lbl {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  /* ── GRID LAYOUTS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+
+  /* ── PANEL / CARD ── */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    background: var(--panel2);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .panel-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent3);
+  }
+
+  .panel-icon {
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+
+  .panel-body {
+    padding: 1rem;
+  }
+
+  /* ── ATRIBUTOS ── */
+  .attr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1rem;
+  }
+
+  .attr-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(42,31,61,0.5);
+  }
+
+  .attr-row:last-child { border-bottom: none; }
+
+  .attr-name {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .attr-val {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent3);
+  }
+
+  .attr-bonus {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    margin-left: 0.25rem;
+  }
+
+  /* ── PODERES / TRILHA ── */
+  .power-list { display: flex; flex-direction: column; gap: 0; }
+
+  .power-item {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    cursor: default;
+  }
+
+  .power-item:last-child { border-bottom: none; }
+  .power-item:hover { background: rgba(124,58,237,0.05); }
+
+  .power-nex {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+  }
+
+  .power-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 0.1rem 0;
+  }
+
+  .power-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .power-combo {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green2);
+    margin-top: 0.3rem;
+    padding: 0.2rem 0.5rem;
+    background: rgba(22,163,74,0.08);
+    border-left: 2px solid var(--green);
+  }
+
+  /* ── RITUAIS ── */
+  .ritual-item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    transition: background 0.15s;
+  }
+
+  .ritual-item:last-child { border-bottom: none; }
+  .ritual-item:hover { background: rgba(168,85,247,0.04); }
+
+  .ritual-circ {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .c1 { background: rgba(124,58,237,0.2); border: 1px solid #7c3aed; color: var(--accent3); }
+  .c2 { background: rgba(124,58,237,0.35); border: 1px solid var(--accent2); color: var(--accent3); }
+  .c3 { background: rgba(124,58,237,0.5); border: 1px solid var(--accent3); color: #e9d5ff; }
+  .c4 { background: rgba(168,85,247,0.7); border: 1px solid #c084fc; color: #fff; }
+
+  .ritual-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .ritual-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    margin-top: 1px;
+  }
+
+  .ritual-synergy {
+    font-size: 0.78rem;
+    color: var(--gold2);
+    margin-top: 0.2rem;
+    font-style: italic;
+  }
+
+  /* ── ARMAS ── */
+  .weapon-block {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .weapon-block:last-child { border-bottom: none; }
+
+  .weapon-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .weapon-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blood2);
+    flex-shrink: 0;
+  }
+
+  .weapon-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+
+  .ws {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    background: rgba(42,31,61,0.5);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .ws strong { color: var(--accent3); }
+
+  .weapon-curse {
+    font-size: 0.8rem;
+    color: #fca5a5;
+    margin-top: 0.4rem;
+    padding: 0.25rem 0.5rem;
+    background: rgba(155,28,28,0.1);
+    border-left: 2px solid var(--blood2);
+  }
+
+  .weapon-mod {
+    font-size: 0.8rem;
+    color: var(--teal2);
+    margin-top: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border-left: 2px solid var(--teal);
+  }
+
+  /* ── PERÍCIAS ── */
+  .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5rem; }
+
+  .skill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(42,31,61,0.4);
+    font-size: 0.85rem;
+  }
+
+  .skill-row:last-child { border-bottom: none; }
+
+  .skill-grade {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 1px;
+  }
+
+  .sk-ex { background: rgba(124,58,237,0.25); border: 1px solid var(--accent); color: var(--accent3); }
+  .sk-vet { background: rgba(42,31,61,0.6); border: 1px solid var(--border2); color: var(--text-muted); }
+  .sk-tr { background: rgba(20,20,28,0.8); border: 1px solid var(--border); color: var(--text-dim); }
+
+  /* ── COMBOS ── */
+  .combo-block {
+    border-left: 3px solid var(--accent);
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    background: rgba(124,58,237,0.06);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .combo-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .combo-step {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    padding: 0.15rem 0;
+  }
+
+  .combo-step strong { color: var(--text); }
+
+  .combo-block.blood { border-left-color: var(--blood2); background: rgba(155,28,28,0.06); }
+  .combo-block.blood .combo-title { color: #fca5a5; }
+
+  .combo-block.gold { border-left-color: var(--gold); background: rgba(217,119,6,0.06); }
+  .combo-block.gold .combo-title { color: var(--gold2); }
+
+  /* ── INVENTÁRIO ── */
+  .inv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(42,31,61,0.4);
+    font-size: 0.85rem;
+  }
+
+  .inv-row:last-child { border-bottom: none; }
+  .inv-cat { font-family: 'Share Tech Mono', monospace; font-size: 0.65rem; color: var(--accent2); letter-spacing: 0.1em; margin-right: 0.5rem; }
+  .inv-qty { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--text-dim); }
+
+  /* ── ORIGEM ── */
+  .origin-box {
+    padding: 0.75rem 1rem;
+  }
+
+  .origin-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gold2);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .origin-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .origin-text strong { color: var(--text); font-weight: 600; }
+
+  .origin-power {
+    margin-top: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    background: rgba(217,119,6,0.08);
+    border-left: 2px solid var(--gold);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .origin-power strong { color: var(--gold2); }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border2);
+    margin-bottom: 1rem;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.6rem 1.25rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: -1px;
+  }
+
+  .tab-btn:hover { color: var(--accent3); }
+  .tab-btn.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── SECTION HEADING ── */
+  .section-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 0.75rem 0 0.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-heading::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* ── OBJETIVO BOX ── */
+  .objetivo-box {
+    padding: 1rem;
+    background: rgba(155,28,28,0.08);
+    border: 1px solid rgba(155,28,28,0.3);
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .objetivo-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fca5a5;
+    margin-bottom: 0.4rem;
+  }
+
+  .objetivo-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.65;
+  }
+
+  .objetivo-text strong { color: var(--blood2); font-style: normal; font-weight: 600; }
+
+  /* ── FOOTER ── */
+  .sheet-footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-img-wrap { height: 280px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(3, 1fr); }
+    .skill-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-img-wrap">
+      <img class="hero-img" src="" alt="Chloe Beaumont">
+    </div>
+    <div class="hero-info">
+      <div class="hero-title-block">
+        <div class="hero-name">Chloe Beaumont</div>
+        <div class="hero-alias">A Lâmina Carmesim &nbsp;·&nbsp; Ordo Inquisitionis</div>
+        <div class="hero-divider"></div>
+        <div class="hero-lore">
+          Francesa de Lyon, filha de um instrutor de artes marciais e uma médium que nunca admitiu seus dons.
+          Chloe descobriu o Outro Lado no ringue — uma luta clandestina em Paris onde seu adversário <strong>não era mais humano</strong>.
+          Ela o destruiu com as próprias mãos antes de entender o que havia feito. A Ordo encontrou-a três dias depois,
+          ainda com o sangue negro nas luvas. Hoje, sua única razão é <strong>acabar com os Templários de Baphomet</strong>.
+        </div>
+        <div class="hero-tags">
+          <span class="tag tag-purple">Ocultista</span>
+          <span class="tag tag-blood">Lâmina Paranormal</span>
+          <span class="tag tag-blood">Elemento: Sangue</span>
+          <span class="tag tag-gold">NEX 90%</span>
+          <span class="tag tag-teal">Artista Marcial</span>
+          <span class="tag tag-green">Ordo Inquisitionis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJETIVO -->
+  <div class="objetivo-box">
+    <div class="objetivo-title">⚔ Objetivo Principal</div>
+    <div class="objetivo-text">
+      Eliminar os <strong>Templários de Baphomet</strong> — cada um, em cada ritual, em cada sombra onde se escondam.
+      Não por ordem da Ordo. Por dívida pessoal. O ringue clandestino de Paris era organizado por eles,
+      e o ser que ela destruiu era um irmão que ela amava, antes da corrupção. Ela não perdoa. Ela <strong>executa</strong>.
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-block stat-pv">
+      <div class="stat-num">54</div>
+      <div class="stat-lbl">Pontos de Vida</div>
+    </div>
+    <div class="stat-block stat-san">
+      <div class="stat-num">115</div>
+      <div class="stat-lbl">Sanidade</div>
+    </div>
+    <div class="stat-block stat-pe">
+      <div class="stat-num">18</div>
+      <div class="stat-lbl">Pontos de Esforço</div>
+    </div>
+    <div class="stat-block stat-def">
+      <div class="stat-num">16</div>
+      <div class="stat-lbl">Defesa</div>
+    </div>
+    <div class="stat-block stat-nex">
+      <div class="stat-num">90%</div>
+      <div class="stat-lbl">NEX — Patente Elite</div>
+    </div>
+  </div>
+
+  <!-- TABS NAVIGATION -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('base')">Base</button>
+    <button class="tab-btn" onclick="showTab('trilha')">Trilha & Poderes</button>
+    <button class="tab-btn" onclick="showTab('rituais')">Rituais</button>
+    <button class="tab-btn" onclick="showTab('combate')">Combate & Armas</button>
+    <button class="tab-btn" onclick="showTab('combos')">Combos</button>
+    <button class="tab-btn" onclick="showTab('inventario')">Inventário</button>
+  </div>
+
+  <!-- TAB: BASE -->
+  <div id="tab-base" class="tab-panel active">
+    <div class="grid2">
+      <!-- ATRIBUTOS -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-icon">◈</span>
+          <span class="panel-title">Atributos — NEX 90%</span>
+        </div>
+        <div class="panel-body">
+          <div class="attr-grid">
+            <div>
+              <div class="attr-row">
+                <span class="attr-name">Agilidade</span>
+                <span><span class="attr-val">4</span><span class="attr-bonus">ataque+rituais</span></span>
+              </div>
+              <div class="attr-row">
+                <span class="attr-name">Força</span>
+                <span><span class="attr-val">2</span></span>
+              </div>
+              <div class="attr-row">
+                <span class="attr-name">Intelecto</span>
+                <span><span class="attr-val">4</span><span class="attr-bonus">ocultismo</span></span>
+              </div>
+            </div>
+            <div>
+              <div class="attr-row">
+                <span class="attr-name">Presença</span>
+                <span><span class="attr-val">3</span><span class="attr-bonus">PE+SAN</span></span>
+              </div>
+              <div class="attr-row">
+                <span class="attr-name">Vigor</span>
+                <span><span class="attr-val">2</span><span class="attr-bonus">PV</span></span>
+              </div>
+              <div class="attr-row" style="border:none;padding-top:0.8rem">
+                <span style="font-size:0.75rem;color:var(--text-dim);font-style:italic;">INT substitui LUT<br>via Lâmina Maldita</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORIGEM -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-icon">◆</span>
+          <span class="panel-title">Origem — Lutadora Clandestina</span>
+        </div>
+        <div class="panel-body" style="padding:0">
+          <div class="origin-box">
+            <div class="origin-text">
+              Treinou desde a infância sob a tutela do pai em Lyon.
+              Aos 22 anos, os ringues underground de Paris pagavam bem — até a noite em que o adversário
+              <strong>não sangrou</strong>. Chloe sobreviveu. Ele não.
+              <br><br>
+              <strong>Perícias de origem:</strong> Luta · Atletismo
+            </div>
+            <div class="origin-power">
+              <strong>Poder — Artista Marcial:</strong> Ataques desarmados = dano mortal (1d12 no NEX 65%+). Pode usar AGI ou FOR no ataque. Gastar 2 PE = ataque extra gratuito.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERÍCIAS -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-icon">◉</span>
+        <span class="panel-title">Perícias</span>
+      </div>
+      <div class="panel-body">
+        <div class="skill-grid">
+          <div class="skill-row"><span>Ocultismo</span><span class="skill-grade sk-ex">Expert</span></div>
+          <div class="skill-row"><span>Luta</span><span class="skill-grade sk-ex">Expert</span></div>
+          <div class="skill-row"><span>Vontade</span><span class="skill-grade sk-vet">Veterano</span></div>
+          <div class="skill-row"><span>Atletismo</span><span class="skill-grade sk-vet">Veterano</span></div>
+          <div class="skill-row"><span>Percepção</span><span class="skill-grade sk-vet">Veterano</span></div>
+          <div class="skill-row"><span>Intimidação</span><span class="skill-grade sk-vet">Veterano</span></div>
+          <div class="skill-row"><span>Reflexos</span><span class="skill-grade sk-tr">Treinado</span></div>
+          <div class="skill-row"><span>Fortitude</span><span class="skill-grade sk-tr">Treinado</span></div>
+          <div class="skill-row"><span>Acrobacia</span><span class="skill-grade sk-tr">Treinado</span></div>
+          <div class="skill-row"><span>Investigação</span><span class="skill-grade sk-tr">Treinado</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: TRILHA & PODERES -->
+  <div id="tab-trilha" class="tab-panel">
+    <div class="section-heading">Trilha — Lâmina Paranormal</div>
+    <div class="panel" style="margin-bottom:1rem">
+      <div class="power-list">
+        <div class="power-item">
+          <div class="power-nex">NEX 10%</div>
+          <div class="power-name">Lâmina Maldita</div>
+          <div class="power-desc">Aprende o ritual <em>Amaldiçoar Arma</em>. Pode usar <strong>Ocultismo (INT 4)</strong> em vez de Luta ou Pontaria para todos os ataques com a arma amaldiçoada. Gastar +1 PE reduz a execução para Ação de Movimento.</div>
+          <div class="power-combo">NÚCLEO DO BUILD — INT 4 vira seu atributo de ataque. Mesmo atributo dos rituais. Máxima sinergia.</div>
+        </div>
+        <div class="power-item">
+          <div class="power-nex">NEX 40%</div>
+          <div class="power-name">Gladiador Paranormal</div>
+          <div class="power-desc">Cada vez que Chloe acerta um ataque corpo a corpo, recupera <strong>2 PE</strong>. Limite de PE temporários por cena = limite total de PE (18). Desaparecem no fim da cena.</div>
+          <div class="power-combo">LOOP DE SUSTENTO — Atacar gera PE → PE alimenta rituais → rituais via Conjuração Marcial disparam outro ataque. Infinito.</div>
+        </div>
+        <div class="power-item">
+          <div class="power-nex">NEX 65%</div>
+          <div class="power-name">Conjuração Marcial</div>
+          <div class="power-desc">Uma vez por rodada: ao lançar um ritual de Ação Padrão, gastar <strong>2 PE</strong> executa um ataque corpo a corpo como <strong>Ação Livre</strong> após o ritual.</div>
+          <div class="power-combo">DUPLA AÇÃO — Ritual + ataque no mesmo turno. O ataque gera 2 PE via Gladiador. O turno se autofinancia.</div>
+        </div>
+        <div class="power-item">
+          <div class="power-nex">NEX 99% (Próximo Passo)</div>
+          <div class="power-name">Lâmina do Medo</div>
+          <div class="power-desc">Aprende o ritual Lâmina do Medo: ao acertar um alvo, o coloca no estado Morrendo instantaneamente. Usável 1× por cena.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-heading">Poderes de Classe — Ocultista</div>
+    <div class="panel">
+      <div class="power-list">
+        <div class="power-item">
+          <div class="power-nex">NEX 15%</div>
+          <div class="power-name">Ritual Potente</div>
+          <div class="power-desc">Ao lançar um ritual, pode gastar PE adicionais para somar <strong>Intelecto (+4)</strong> às rolagens de ataque ou dano do ritual.</div>
+          <div class="power-combo">+4 em dano de TODOS os rituais de dano. Combina com Torrente de Sangue, Chama Negra, Tempestade de Sangue.</div>
+        </div>
+        <div class="power-item">
+          <div class="power-nex">NEX 30%</div>
+          <div class="power-name">Afinidade Sangue (Transcender)</div>
+          <div class="power-desc">Elemento Sangue ativo: +1d6 de dano de Sangue em rituais do elemento. Resistência a dano de Sangue. Vulnerabilidade a Energia.</div>
+        </div>
+        <div class="power-item">
+          <div class="power-nex">NEX 50% — Versatilidade</div>
+          <div class="power-name">Contra-Ataque</div>
+          <div class="power-desc">Quando um inimigo <strong>erra</strong> um ataque corpo a corpo, Chloe pode gastar 1 PE + Reação para fazer um ataque imediato contra ele.</div>
+          <div class="power-combo">REAÇÃO LUCRATIVA — inimigo erra → Chloe ataca → acerta → +2 PE (Gladiador) → próximo ritual de graça.</div>
+        </div>
+        <div class="power-item">
+          <div class="power-nex">NEX 60%</div>
+          <div class="power-name">Campo Protetor</div>
+          <div class="power-desc">Gastar 2 PE + Reação ao sofrer dano: reduz o dano em <strong>1d10 + Intelecto</strong> (médio: ~15).</div>
+        </div>
+        <div class="power-item">
+          <div class="power-nex">NEX 75%</div>
+          <div class="power-name">Afinidade Sangue III (Transcender)</div>
+          <div class="power-desc">Rituais de Sangue custam <strong>−1 PE</strong>. Bônus passivo em testes de Ocultismo relacionados a Sangue.</div>
+        </div>
+        <div class="power-item">
+          <div class="power-nex">NEX 90%</div>
+          <div class="power-name">Mente Blindada</div>
+          <div class="power-desc">Resistência a dano mental. Imunidade a condições de Medo causadas por rituais. O limite de PE de Chloe não pode ser reduzido por efeitos externos.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: RITUAIS -->
+  <div id="tab-rituais" class="tab-panel">
+    <div class="section-heading">Rituais Conhecidos — 18 de 22 Slots</div>
+    <div class="panel">
+      <div class="ritual-item">
+        <div class="ritual-circ c1">I</div>
+        <div>
+          <div class="ritual-name">Amaldiçoar Arma</div>
+          <div class="ritual-tag">Sangue · Ação Padrão (→ Mov. +1 PE) · Toque · Cena</div>
+          <div class="ritual-synergy">Central do build — ativa Ocultismo no ataque + 1d6 dano de Sangue extra em cada golpe</div>
+        </div>
+      </div>
+      <div class="ritual-item">
+        <div class="ritual-circ c1">I</div>
+        <div>
+          <div class="ritual-name">Necrose</div>
+          <div class="ritual-tag">Morte · Ação Padrão · Alcance Curto · Instantâneo</div>
+          <div class="ritual-synergy">Dano pesado de Morte + Ritual Potente (+4 INT) = demolidor contra criaturas do Outro Lado</div>
+        </div>
+      </div>
+      <div class="ritual-item">
+        <div class="ritual-circ c1">I</div>
+        <div>
+          <div class="ritual-name">Drenar Vida</div>
+          <div class="ritual-tag">Sangue · Ação Padrão · Toque · Instantâneo</div>
+          <div class="ritual-synergy">Via Conjuração Marcial: lança + soca no mesmo turno. Cura Chloe com o dano causado.</div>
+        </div>
+      </div>
+      <div class="ritual-item">
+        <div class="ritual-circ c1">I</div>
+        <div>
+          <div class="ritual-name">Sentidos do Predador</div>
+          <div class="ritual-tag">Sangue · Interlúdio · Pessoal · Cena</div>
+          <div class="ritual-synergy">+5 em Percepção e Intuição durante a cena — detectar Templários em emboscada</div>
+        </div>
+      </div>
+      <div class="ritual-item">
+        <div class="ritual-circ c2">II</div>
+        <div>
+          <div class="ritual-name">Tempestade de Sangue</div>
+          <div class="ritual-tag">Sangue · Ação Padrão · Alcance Médio, área · Instantâneo</div>
+          <div class="ritual-synergy">Dano em área + Afinidade Sangue +1d6 + Ritual Potente +4. Limpa grupos de Templários.</div>
+        </div>
+      </div>
+      <div class="ritual-item">
+        <div class="ritual-circ c2">II</div>
+        <div>
+          <div class="ritual-name">Chama Negra</div>
+          <div class="ritual-tag">Morte · Ação Padrão · Alcance Curto · Instantâneo</div>
+          <div class="ritual-synergy">Dano pesado de Morte. Via Conjuração Marcial: ritual + soco livre na mesma rodada.</div>
+        </div>
+      </div>
+      <div class="ritual-item">
+        <div class="ritual-circ c2">II</div>
+        <div>
+          <div class="ritual-name">Maldição da Lentidão</div>
+          <div class="ritual-tag">Conhecimento · Ação Padrão · Resistência Vontade</div>
+          <div class="ritual-synergy">−1 Ação no turno do alvo. Setup para ataques sem retaliação — ideal contra Templários de élite.</div>
+        </div>
+      </div>
+      <div class="ritual-item">
+        <div class="ritual-circ c2">II</div>
+        <div>
+          <div class="ritual-name">Escudo Paranormal</div>
+          <div class="ritual-tag">Energia · Reação · Pessoal · Instantâneo</div>
+          <div class="ritual-synergy">RD extra como Reação. Combinável com Campo Protetor — até 2 defesas por rodada.</div>
+        </div>
+      </div>
+      <div class="ritual-item">
+        <div class="ritual-circ c3">III</div>
+        <div>
+          <div class="ritual-name">Torrente de Sangue</div>
+          <div class="ritual-tag">Sangue · Ação Padrão · Alcance Médio · Instantâneo</div>
+          <div class="ritual-synergy">Dano pesado + condição Sangrando. Ritual Potente +4 = devastador. Marca ritual dos Templários.</div>
+        </div>
+      </div>
+      <div class="ritual-item">
+        <div class="ritual-circ c3">III</div>
+        <div>
+          <div class="ritual-name">Corpo de Aço Paranormal</div>
+          <div class="ritual-tag">Sangue · Ação de Movimento · Pessoal · Cena</div>
+          <div class="ritual-synergy">+RD físico por 1 cena. Chloe entra no corpo a corpo sem medo de contra-ataque.</div>
+        </div>
+      </div>
+      <div class="ritual-item">
+        <div class="ritual-circ c3">III</div>
+        <div>
+          <div class="ritual-name">Grito do Além</div>
+          <div class="ritual-tag">Medo · Ação Padrão · Área · Resistência Vontade</div>
+          <div class="ritual-synergy">Área Amedrontada → −1d em ataques dos inimigos. Setup para o Combo de Controle.</div>
+        </div>
+      </div>
+      <div class="ritual-item">
+        <div class="ritual-circ c4">IV</div>
+        <div>
+          <div class="ritual-name">Fúria Carmesim</div>
+          <div class="ritual-tag">Sangue · Ação de Movimento · Pessoal · Cena</div>
+          <div class="ritual-synergy">+2d6 dano de Sangue em TODOS os ataques pela cena inteira. Com Lâmina Maldita + Artista Marcial = catastrófico.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: COMBATE -->
+  <div id="tab-combate" class="tab-panel">
+    <div class="section-heading">Armas, Maldições & Modificações</div>
+
+    <div class="panel" style="margin-bottom:1rem">
+      <div class="weapon-block">
+        <div class="weapon-name"><span class="weapon-dot"></span> Punhos Amaldiçoados (Principal)</div>
+        <div class="weapon-stats">
+          <span class="ws"><strong>Dano:</strong> 1d12 + 1d6 Sangue + 2d6 (Fúria Carmesim)</span>
+          <span class="ws"><strong>Tipo:</strong> Impacto / Corte</span>
+          <span class="ws"><strong>Alcance:</strong> Corpo a corpo</span>
+          <span class="ws"><strong>Atributo:</strong> Ocultismo (INT 4)</span>
+          <span class="ws"><strong>Ataque bônus:</strong> +4</span>
+        </div>
+        <div class="weapon-curse">🩸 MALDIÇÃO — Amaldiçoar Arma ativo: +1d6 Sangue por golpe · Ataque via Ocultismo · Conta como arma paranormal</div>
+        <div class="weapon-mod">🔷 Modificação: Artista Marcial (origem) — desarmado = Arma Simples · 2 PE = ataque extra</div>
+        <div class="weapon-mod">🔷 Modificação: Punhos Reforçados com Runas de Contenção — dano ignora 3 de RD física</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:1rem">
+      <div class="weapon-block">
+        <div class="weapon-name"><span class="weapon-dot" style="background:var(--gold2)"></span> Faca Ritual "La Vengeance" (Secundária)</div>
+        <div class="weapon-stats">
+          <span class="ws"><strong>Dano:</strong> 1d6 Corte + 1d6 Sangue</span>
+          <span class="ws"><strong>Tipo:</strong> Arma Simples · Leve</span>
+          <span class="ws"><strong>Atributo:</strong> Ocultismo (INT 4)</span>
+          <span class="ws"><strong>Especial:</strong> Paranormal</span>
+        </div>
+        <div class="weapon-curse">🩸 MALDIÇÃO — Inscrita com runas de Sangue em francês antigo. Causa 1d6 Sangue extra e ignora resistências de criaturas do Baphomet.</div>
+        <div class="weapon-mod">🔷 Mod: Fio Paranormal — ignora 5 de RD física</div>
+        <div class="weapon-mod">🔷 Mod: Lâmina Senciente — reage a ataques surpresa, alertando Chloe (Percepção +3 contra emboscadas)</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:1rem">
+      <div class="weapon-block">
+        <div class="weapon-name"><span class="weapon-dot" style="background:var(--teal2)"></span> Corrente de Ritual (Controle)</div>
+        <div class="weapon-stats">
+          <span class="ws"><strong>Dano:</strong> 1d8 Impacto</span>
+          <span class="ws"><strong>Alcance:</strong> Curto</span>
+          <span class="ws"><strong>Manobra:</strong> Agarrar com Ocultismo</span>
+        </div>
+        <div class="weapon-curse">🩸 MALDIÇÃO — A corrente envolve o alvo em energia de Sangue: alvo Agarrado recebe 1d6 Sangue no início de cada turno</div>
+        <div class="weapon-mod">🔷 Mod: Engrenagem Ritualística — lançar ritual enquanto segura alvo Agarrado não gera penalidade de Concentração</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: COMBOS -->
+  <div id="tab-combos" class="tab-panel">
+    <div class="section-heading">Rotação & Combos de Combate</div>
+
+    <div class="combo-block">
+      <div class="combo-title">◈ Rotação Padrão — Turno Ofensivo</div>
+      <div class="combo-step"><strong>1.</strong> Ação de Movimento → lançar <em>Amaldiçoar Arma</em> (−1 PE via Afinidade Sangue III) → punhos com Ocultismo + 1d6 Sangue</div>
+      <div class="combo-step"><strong>2.</strong> Ação Padrão → lançar <em>Drenar Vida</em> ou <em>Torrente de Sangue</em> com Ritual Potente (+4 dano)</div>
+      <div class="combo-step"><strong>3.</strong> Conjuração Marcial → gastar 2 PE → ataque corpo a corpo como Ação Livre</div>
+      <div class="combo-step"><strong>4.</strong> Acerto → Gladiador Paranormal → +2 PE recuperados → turno próximo financiado</div>
+    </div>
+
+    <div class="combo-block blood">
+      <div class="combo-title">🩸 Combo Devastador — Rodada Fúria Carmesim</div>
+      <div class="combo-step"><strong>PRÉ-TURNO:</strong> Lançar <em>Fúria Carmesim</em> (Movimento) → +2d6 Sangue em TODOS os ataques da cena inteira</div>
+      <div class="combo-step"><strong>TURNO:</strong> Amaldiçoar Arma ativo → ataque = <strong>1d12 + 1d6 (maldição) + 2d6 (Fúria) + 4 (INT) + 4 (Ritual Potente)</strong></div>
+      <div class="combo-step"><strong>MAIS:</strong> Conjuração Marcial → ritual de dano (+4 Potente) → segundo ataque livre → +2 PE de Gladiador</div>
+      <div class="combo-step"><strong>ESTIMATIVA:</strong> ~45–65 dano/rodada em alvo único (sem resistência paranormal)</div>
+    </div>
+
+    <div class="combo-block gold">
+      <div class="combo-title">⛓ Combo de Controle — Execução Planejada</div>
+      <div class="combo-step"><strong>1.</strong> <em>Grito do Além</em> → área Amedrontada → −1d em ataques inimigos contra Chloe</div>
+      <div class="combo-step"><strong>2.</strong> Corrente → Agarrar com Ocultismo → alvo imobilizado + 1d6 Sangue passivo/turno</div>
+      <div class="combo-step"><strong>3.</strong> Conjuração Marcial → <em>Chama Negra</em> no alvo Agarrado (sem esquiva possível) + soco livre</div>
+      <div class="combo-step"><strong>4.</strong> Inimigo tenta escapar → Contra-Ataque (Reação) → acerta → +2 PE gratuitos (Gladiador)</div>
+    </div>
+
+    <div class="combo-block" style="border-left-color:var(--teal2);background:rgba(15,118,110,0.06)">
+      <div class="combo-title" style="color:var(--teal2)">⚡ Combo Defensivo — Intocável</div>
+      <div class="combo-step"><strong>Gatilho:</strong> Inimigo acerta Chloe → Campo Protetor (Reação, 2 PE) → reduz dano em 1d10+4</div>
+      <div class="combo-step"><strong>Alternativa:</strong> Inimigo erra → Contra-Ataque imediato (Reação, 1 PE) → +2 PE de Gladiador se acertar</div>
+      <div class="combo-step"><strong>Resultado:</strong> Chloe fica no positivo de PE mesmo se absorver dano em dois turnos seguidos</div>
+    </div>
+  </div>
+
+  <!-- TAB: INVENTÁRIO -->
+  <div id="tab-inventario" class="tab-panel">
+    <div class="section-heading">Equipamento & Itens Paranormais</div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-icon">◈</span><span class="panel-title">Proteção & Vestuário</span></div>
+        <div class="panel-body">
+          <div class="inv-row"><span><span class="inv-cat">PROT</span> Colete de Couro Rúnico</span><span class="inv-qty">DEF +3 · Cat. I</span></div>
+          <div class="inv-row"><span><span class="inv-cat">PROT</span> Luvas de Combate Runicas</span><span class="inv-qty">+1 DEF · Item Par.</span></div>
+          <div class="inv-row"><span><span class="inv-cat">VEST</span> Jaqueta de Couro Preta</span><span class="inv-qty">Oculta luvas</span></div>
+          <div class="inv-row"><span><span class="inv-cat">VEST</span> Braçadeira de Ouro (herança)</span><span class="inv-qty">Sentimental</span></div>
+          <div class="inv-row"><span><span class="inv-cat">VEST</span> Gravata de Cabelo — Alta</span><span class="inv-qty">Visual definidor</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><span class="panel-icon">◆</span><span class="panel-title">Itens Paranormais & Consumíveis</span></div>
+        <div class="panel-body">
+          <div class="inv-row"><span><span class="inv-cat">ITEM P</span> Componentes Ritualísticos (Sangue)</span><span class="inv-qty">Carga 3</span></div>
+          <div class="inv-row"><span><span class="inv-cat">ITEM P</span> Amuleto Contra Medo</span><span class="inv-qty">+2 Vontade vs Medo</span></div>
+          <div class="inv-row"><span><span class="inv-cat">ITEM P</span> Frasco de Sangue Sagrado</span><span class="inv-qty">+1d6 Sangue 1×</span></div>
+          <div class="inv-row"><span><span class="inv-cat">CONS</span> Seringa de Adrenalina ×2</span><span class="inv-qty">Recupera 2d6 PV</span></div>
+          <div class="inv-row"><span><span class="inv-cat">CONS</span> Antídoto Paranormal ×1</span><span class="inv-qty">Remove condições</span></div>
+          <div class="inv-row"><span><span class="inv-cat">SUP</span> Grimório de Campo</span><span class="inv-qty">18 rituais</span></div>
+          <div class="inv-row"><span><span class="inv-cat">SUP</span> Kit de Primeiros Socorros</span><span class="inv-qty">1d8 PV/interlúdio</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:1rem">
+      <div class="panel-header"><span class="panel-icon">✦</span><span class="panel-title">Objetos Pessoais & Ligações à Ordo</span></div>
+      <div class="panel-body">
+        <div class="inv-row"><span><span class="inv-cat">PESSOAL</span> Fotografia — ringue de Paris (1 pessoa, emoldurada)</span><span class="inv-qty">Motivação</span></div>
+        <div class="inv-row"><span><span class="inv-cat">PESSOAL</span> Diário em francês — registros de Templários encontrados</span><span class="inv-qty">Intel. de campo</span></div>
+        <div class="inv-row"><span><span class="inv-cat">ORDO</span> Crachá de agente da Ordo Inquisitionis</span><span class="inv-qty">Identificação</span></div>
+        <div class="inv-row"><span><span class="inv-cat">ORDO</span> Rádio criptografado de campo</span><span class="inv-qty">Comunicação</span></div>
+        <div class="inv-row"><span><span class="inv-cat">ORDO</span> Dossiê dos Templários de Baphomet — parcialmente preenchido</span><span class="inv-qty">Missão ativa</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-footer">
+    ORDO INQUISITIONIS — FICHA OPERACIONAL · CHLOE BEAUMONT · AGENTE CLASSIFICADO · NEX 90%
+  </div>
+
+</div>
+
+<script>
+  // Inject image
+  const IMG_DATA = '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';
+  document.querySelector('.hero-img').src = 'data:image/jpeg;base64,' + IMG_DATA;
+
+  function showTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
